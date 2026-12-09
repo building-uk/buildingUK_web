@@ -149,6 +149,13 @@ export const cmsService = {
       }
     }`
     const result = await client.fetch(query)
+
+    if (!result) {
+      console.warn('[CMS] servicesPage document not found in Sanity CMS')
+    } else if (!result.hero) {
+      console.warn('[CMS] servicesPage hero section is missing title or heroImage')
+    }
+
     return { ...result, stats }
   },
 
@@ -193,6 +200,13 @@ export const cmsService = {
       }
     }`
     const pageData = await client.fetch(query)
+
+    if (!pageData) {
+      console.warn('[CMS] projectsPage document not found in Sanity CMS')
+    } else if (!pageData.hero) {
+      console.warn('[CMS] projectsPage hero section is missing title or heroImage')
+    }
+
     const projects = await cmsService.getProjects()
     const testimonials = await cmsService.getTestimonials()
 
@@ -276,6 +290,13 @@ export const cmsService = {
       }
     }`
     const pageData = await client.fetch(query)
+
+    if (!pageData) {
+      console.warn('[CMS] articlesPage document not found in Sanity CMS. Please create it in your Sanity Studio.')
+    } else if (!pageData.hero) {
+      console.warn('[CMS] articlesPage hero section is missing title or heroImage')
+    }
+
     const articles = await cmsService.getArticles()
 
     return {
@@ -420,6 +441,13 @@ export const cmsService = {
       }
     }`
     const result = await client.fetch(query)
+
+    if (!result) {
+      console.warn('[CMS] aboutPage document not found in Sanity CMS')
+    } else if (!result.hero) {
+      console.warn('[CMS] aboutPage hero section is missing title or heroImage')
+    }
+
     const settings = await cmsService.getSiteSettings()
     const pageStats = result?.whyChooseUs?.stats?.length ? result.whyChooseUs.stats : stats
 
