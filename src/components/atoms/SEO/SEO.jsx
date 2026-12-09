@@ -48,7 +48,10 @@ export default function SEO({ title, description, image, imageAlt, url, type = '
       <title>{siteTitle}</title>
       <meta name="description" content={siteDescription} />
       {noindex && <meta name="robots" content="noindex, nofollow" />}
-      <link rel="canonical" href={canonicalUrl} />
+      {/* Canonical - check if already exists in prerendered HTML to avoid duplicates */}
+      {typeof window !== 'undefined' && !document.querySelector('link[rel="canonical"]') && (
+        <link rel="canonical" href={canonicalUrl} />
+      )}
 
       {/* Open Graph / Social */}
       <meta property="og:type" content={type} />
