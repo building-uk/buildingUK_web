@@ -77,17 +77,25 @@ function Navbar({ transparent = true }) {
         </button>
 
         <nav className={`navbar__nav ${isMenuOpen ? 'navbar__nav--open' : ''}`}>
+          <button
+            className="navbar__close"
+            onClick={toggleMenu}
+            aria-label="Close menu"
+          >
+            <span className="navbar__close-icon">×</span>
+          </button>
+
           <ul className="navbar__links">
             {navLinks.map((link) => (
               <li key={link.to}>
-                <NavLink to={link.to} variant="light">
+                <NavLink to={link.to} variant="light" onClick={() => setIsMenuOpen(false)}>
                   {link.label}
                 </NavLink>
               </li>
             ))}
           </ul>
 
-          <Button href="/contact" variant="primary" size="md">
+          <Button href="/contact" variant="primary" size="md" onClick={() => setIsMenuOpen(false)}>
             Contact Us
           </Button>
         </nav>

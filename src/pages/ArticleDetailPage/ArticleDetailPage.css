@@ -221,6 +221,15 @@
   color: var(--color-text-dark);
   font-size: 1.125rem;
   line-height: 1.8;
+  list-style: revert;
+}
+
+.article-detail__ul {
+  list-style-type: disc;
+}
+
+.article-detail__ol {
+  list-style-type: decimal;
 }
 
 .article-detail__li {
