@@ -5,6 +5,7 @@ import Button from '@atoms/Button'
 import Image from '@atoms/Image'
 import Skeleton from '@atoms/Skeleton'
 import StatCard from '@molecules/StatCard'
+import { PortableText } from '@portabletext/react'
 import './AboutSection.css'
 
 const portableTextComponents = {
@@ -102,6 +103,7 @@ function AboutSection({ data, loading = false }) {
         <div className="about__content">
           <Label color="primary">{label || 'About Us'}</Label>
           <Heading level={2} variant="section" color="dark">{title}</Heading>
+<<<<<<< Updated upstream
           <div className="about__description">
             {Array.isArray(description) ? (
               description.length > 0 && typeof description[0] === 'string' ? (
@@ -115,6 +117,13 @@ function AboutSection({ data, loading = false }) {
               <p className="about__paragraph">{description}</p>
             ) : null}
           </div>
+=======
+          {description && (
+            <div className="about__description">
+              <PortableText value={description} />
+            </div>
+          )}
+>>>>>>> Stashed changes
 
           <div className="about__cta">
             <Button href={ctaLink} variant="primary" size="lg">

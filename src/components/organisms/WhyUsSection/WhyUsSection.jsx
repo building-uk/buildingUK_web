@@ -3,6 +3,7 @@ import Heading from '@atoms/Heading'
 import Text from '@atoms/Text'
 import Image from '@atoms/Image'
 import Skeleton from '@atoms/Skeleton'
+import { PortableText } from '@portabletext/react'
 import './WhyUsSection.css'
 
 // Icons component
@@ -79,7 +80,11 @@ function WhyUsSection({ processes = [], loading = false }) {
                   <ProcessIcon icon={process.icon} type={process.type} />
                   <div className="why-us__item-content">
                     <Heading level={3} variant="card">{process.title}</Heading>
-                    <Text size="sm" color="dark">{process.description}</Text>
+                    {process.description && typeof process.description === 'object' ? (
+                      <PortableText value={process.description} />
+                    ) : (
+                      <Text size="sm" color="dark">{process.description}</Text>
+                    )}
                   </div>
                 </div>
               ))}

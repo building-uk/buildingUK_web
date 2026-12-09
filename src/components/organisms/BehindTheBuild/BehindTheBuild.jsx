@@ -4,6 +4,7 @@ import Label from '@atoms/Label';
 import Heading from '@atoms/Heading';
 import Text from '@atoms/Text';
 import Image from '@atoms/Image';
+import { PortableText } from '@portabletext/react';
 import './BehindTheBuild.css';
 
 /**
@@ -37,6 +38,7 @@ const BehindTheBuild = ({ data = {} }) => {
                             {title}
                         </Heading>
                         <div className="behind-build__description">
+<<<<<<< Updated upstream
                             {Array.isArray(description) ? (
                                 description.length > 0 && typeof description[0] === 'string' ? (
                                     description.map((para, index) => (
@@ -51,6 +53,10 @@ const BehindTheBuild = ({ data = {} }) => {
                                 <div className="rich-text">
                                     <PortableText value={[description]} />
                                 </div>
+=======
+                            {description && typeof description === 'object' ? (
+                                <PortableText value={description} />
+>>>>>>> Stashed changes
                             ) : (
                                 <Text size="lg" color="dark">
                                     {description}
