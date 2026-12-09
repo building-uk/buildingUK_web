@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
 import { PortableText } from '@portabletext/react'
 import Navbar from '@organisms/Navbar'
@@ -133,6 +133,7 @@ function LegalPage() {
   const slug = pathname.replace('/', '')
   const [data, setData] = useState(null)
   const [loading, setLoading] = useState(true)
+  const pageRef = useRef(null)
 
   useEffect(() => {
     const fetchData = async () => {
@@ -160,12 +161,44 @@ function LegalPage() {
     fetchData()
   }, [slug])
 
+  // Scroll to top on every mount (handles back button navigation)
+  useEffect(() => {
+    const forceScrollToTop = () => {
+      window.scrollTo(0, 0)
+      document.documentElement.scrollTop = 0
+      document.body.scrollTop = 0
+
+      const smoothContent = document.getElementById('smooth-content')
+      const smoothWrapper = document.getElementById('smooth-wrapper')
+      if (smoothContent) smoothContent.scrollTop = 0
+      if (smoothWrapper) smoothWrapper.scrollTop = 0
+
+      // Scroll the page ref to top
+      if (pageRef.current) {
+        pageRef.current.scrollIntoView({ behavior: 'instant', block: 'start' })
+      }
+    }
+
+    // Immediate scroll
+    forceScrollToTop()
+
+    // Scroll after short delay to catch browser restoration
+    const timer1 = setTimeout(forceScrollToTop, 50)
+    // Scroll again after longer delay for content render
+    const timer2 = setTimeout(forceScrollToTop, 200)
+
+    return () => {
+      clearTimeout(timer1)
+      clearTimeout(timer2)
+    }
+  }, [slug])
+
   if (loading) {
     return <div className="loading"><div className="loading__spinner"></div></div>
   }
 
   return (
-    <div className="legal-page">
+    <div className="legal-page" key={slug} ref={pageRef}>
       <SEO 
         title={data.title}
         description={`Read the official ${data.title} page for BuildingUK. We are dedicated to providing clear terms, transparency, and safety compliance across our services.`}
