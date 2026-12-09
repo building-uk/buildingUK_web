@@ -474,7 +474,8 @@ export const cmsService = {
           ["0787 920 8628", "info@building.uk.com"]
       },
       social: contactInfo?.socialLinks || [
-        { platform: 'Instagram', url: 'https://www.instagram.com/buildinguk_ltd' }
+        { platform: 'Instagram', url: 'https://www.instagram.com/buildinguk_ltd' },
+        { platform: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61595826434466' }
       ],
       intro: {
         label: landing?.contactIntro?.subtitle || 'Contact Us',

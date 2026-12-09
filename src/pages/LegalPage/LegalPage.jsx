@@ -304,7 +304,7 @@ function LegalPage() {
                         },
                         normal: ({ children, value }) => {
                           const fullText = value?.children?.map(c => c.text || '').join('').trim() || ''
-                          
+
                           // Check if block is a TOC item starting with e.g. "1. Introduction" or "10. Liability"
                           const isTocItem = /^\d+\.\s+[A-Za-z]/.test(fullText)
                           if (isTocItem) {
@@ -338,6 +338,11 @@ function LegalPage() {
                           return <p>{children}</p>
                         }
                       },
+                      list: {
+                        bullet: ({ children }) => <ul className="rich-text__list">{children}</ul>,
+                        number: ({ children }) => <ol className="rich-text__list">{children}</ol>,
+                      },
+                      listItem: ({ children }) => <li>{children}</li>,
                       marks: {
                         link: ({ children, value }) => {
                           const href = value?.href || ''

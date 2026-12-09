@@ -34,6 +34,19 @@ const ptComponents = {
       );
     }
   },
+  block: {
+    h1: ({ children }) => <h1 className="article-detail__h1">{children}</h1>,
+    h2: ({ children }) => <h2 className="article-detail__h2">{children}</h2>,
+    h3: ({ children }) => <h3 className="article-detail__h3">{children}</h3>,
+    h4: ({ children }) => <h4 className="article-detail__h4">{children}</h4>,
+    normal: ({ children }) => <p className="article-detail__p">{children}</p>,
+    blockquote: ({ children }) => <blockquote className="article-detail__blockquote">{children}</blockquote>,
+  },
+  list: {
+    bullet: ({ children }) => <ul className="article-detail__ul">{children}</ul>,
+    number: ({ children }) => <ol className="article-detail__ol">{children}</ol>,
+  },
+  listItem: ({ children }) => <li className="article-detail__li">{children}</li>,
   marks: {
     link: ({ value, children }) => {
       const href = value?.href || '#'
@@ -239,9 +252,9 @@ function ArticleDetailPage() {
             </Heading>
             <div className="article-detail__meta">
               <div className="article-detail__meta-left">
-                <Text size="base">
+                <Heading level={2} variant="section" className="article-detail__excerpt">
                   {article.excerpt}
-                </Text>
+                </Heading>
               </div>
 
               <div className="article-detail__meta-right">

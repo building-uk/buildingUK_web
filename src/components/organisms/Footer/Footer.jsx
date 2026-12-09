@@ -30,7 +30,8 @@ function Footer() {
       phone: '0787 920 8628',
       address: ["18 Spring Street", "London, W2 3RA"],
       social: [
-        { platform: 'Instagram', url: 'https://www.instagram.com/buildinguk_ltd' }
+        { platform: 'Instagram', url: 'https://www.instagram.com/buildinguk_ltd' },
+        { platform: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61595826434466' }
       ]
     },
     accreditations: [
