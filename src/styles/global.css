@@ -4,7 +4,12 @@
 
 /* ========== BASE ========== */
 html {
+<<<<<<< HEAD
   scroll-behavior: smooth;
+=======
+  scroll-behavior: auto;
+  scroll-restoration: manual;
+>>>>>>> f82ec5d (Fix scroll-to-top on route navigation in production)
 }
 
 body {
