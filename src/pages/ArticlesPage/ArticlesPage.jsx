@@ -61,8 +61,8 @@ function ArticlesPage() {
 
       <main>
         <PageHero
-          title={data.hero?.title || 'Articles & Insights'}
-          backgroundImage={data.hero?.backgroundImage || '/images/articles-hero-bg.jpg'}
+          title={data.hero?.title}
+          backgroundImage={data.hero?.backgroundImage}
         />
 
         <ArticleGallery articles={data.articles} />

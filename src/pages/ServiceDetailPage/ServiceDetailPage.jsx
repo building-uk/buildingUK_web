@@ -145,27 +145,12 @@ function ServiceDetailPage() {
             {/* Content */}
             <div className="service-detail__content">
               {/* Main Description */}
-<<<<<<< Updated upstream
               <div className="service-detail__rich-text">
                 {Array.isArray(service.description) && service.description.length > 0
                   ? <PortableText value={service.description} components={ptComponents} />
-=======
-              <div className="service-detail__description">
-                <Heading level={2} variant="card">
-                  {service.title}
-                </Heading>
-                {service.description && typeof service.description === 'object' ? (
-                  <PortableText value={service.description} />
-                ) : Array.isArray(service.description)
-                  ? service.description.map((para, index) => (
-                    <Text key={index} size="base" color="dark">
-                      {para}
-                    </Text>
-                  ))
->>>>>>> Stashed changes
                   : typeof service.description === 'string'
                     ? service.description.split('\n\n').filter(Boolean).map((para, index) => (
-                      <Text key={index} size="base" color="dark">{para}</Text>
+                      <p key={index} className="service-detail__para">{para}</p>
                     ))
                     : null}
               </div>

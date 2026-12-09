@@ -1,4 +1,3 @@
-import { PortableText } from '@portabletext/react'
 import Label from '@atoms/Label'
 import Heading from '@atoms/Heading'
 import Text from '@atoms/Text'
@@ -29,7 +28,6 @@ function WhyChooseUs({ data }) {
             <Label>{label}</Label>
             <Heading level={2} variant="section">{title}</Heading>
 
-<<<<<<< Updated upstream
             {Array.isArray(paragraphs) ? (
               paragraphs.length > 0 && typeof paragraphs[0] === 'string' ? (
                 paragraphs.map((para, index) => (
@@ -41,19 +39,6 @@ function WhyChooseUs({ data }) {
             ) : typeof paragraphs === 'string' ? (
               <Text size="base" color="dark">{paragraphs}</Text>
             ) : null}
-=======
-            {paragraphs.map((para, index) => (
-              <div key={index}>
-                {para && typeof para === 'object' ? (
-                  <PortableText value={para} />
-                ) : (
-                  <Text size="base" color="dark">
-                    {para}
-                  </Text>
-                )}
-              </div>
-            ))}
->>>>>>> Stashed changes
 
             {/* Stats Grid */}
             <div className="why-choose-us__stats">

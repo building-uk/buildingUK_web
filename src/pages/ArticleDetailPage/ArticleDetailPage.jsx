@@ -59,6 +59,28 @@ function ArticleDetailPage() {
   const [loading, setLoading] = useState(true)
   const [shareMessage, setShareMessage] = useState(null)
   const relatedGridRef = useRef(null)
+  const pageRef = useRef(null)
+
+  // Scroll to top when component mounts or article changes
+  useEffect(() => {
+    // Use requestAnimationFrame to ensure scroll happens after render
+    requestAnimationFrame(() => {
+      window.scrollTo(0, 0)
+      document.documentElement.scrollTop = 0
+      document.body.scrollTop = 0
+
+      // Also scroll the smooth-content wrapper
+      const smoothContent = document.getElementById('smooth-content')
+      const smoothWrapper = document.getElementById('smooth-wrapper')
+      if (smoothContent) smoothContent.scrollTop = 0
+      if (smoothWrapper) smoothWrapper.scrollTop = 0
+
+      // Scroll the page ref element
+      if (pageRef.current) {
+        pageRef.current.scrollIntoView({ behavior: 'instant' })
+      }
+    })
+  }, [id])
 
   useEffect(() => {
     const fetchData = async () => {
@@ -187,8 +209,8 @@ function ArticleDetailPage() {
   }
 
   return (
-    <div className="article-detail-page">
-      <SEO 
+    <div className="article-detail-page" ref={pageRef}>
+      <SEO
         title={seoTitle}
         description={seoDescription}
         image={ogImageUrl}
